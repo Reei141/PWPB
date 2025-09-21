@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar HTML Dasar</title>
+</head>
+
+<body>
+    <header>
+        <h1>Belajar HTML Dasar</h1>
+        <p>Web Ini di gunakan untuk mencoba kode-kode HTML</p>
+        
+        <div>
+            <button onclick="location.href='laman2.html'">Laman Web Ke-2</button>
+        </div>
+    </header>
+
+<main>
+    <section>
+        <h2>1. Pengertian</h2>
+        <table>
+            <thead>
+                <tr>
+                    <td>Jenis Tag</td>
+                    <td>Contoh</td>
+                    <td>Keterangan</td>
+                    <td>Contoh</td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Heading</td>
+                    <td><code>&lt;h1&gt; sampai  &lt;h6&gt;</code></td>
+                    <td>Untuk judul, h1 terbesar sampai h6 terkecil</td>
+                    <td>
+                        <h1>ini h1</h1>
+                        <h2>ini h2</h2>
+                        <h3>ini h3</h3>
+                        <h4>ini h4</h4>
+                        <h5>ini h5</h5>
+                        <h6>ini h6</h6>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Paragraf</td>
+                    <td><code>&lt;p&gt;</code></td>
+                    <td>Membuat paragraf teks</td>
+                    <td>Ini dia contohnya p.</td>
+                </tr>
+
+                <tr>
+                    <td>Teks Tebal/Miring</td>
+                    <td><code>&lt;b&gt; &lt;i&gt; &lt;u&gt;</code></td>
+                    <td>Membuat teks tebal, miring, digaris bawahi</td>
+                    <td>
+                        <b>Ini Teks Tebal</b><br>
+                        <i>Ini Teks Miring</i><br>
+                        <u>Ini Teks Bergaris Bawah</u>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Gambar</td>
+                    <td><code>&lt;img&gt;</code></td>
+                    <td>Menampilkan gambar</td>
+                    <td>
+                        <img src="contoh-gambar.jpeg" alt="contoh-gambar">
+                        <p><code>&lt;img src="contoh-gambar.jpeg" alt="contoh-gambar"&gt;</code></p>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Link</td>
+                    <td><code>&lt;a&gt;</code></td>
+                    <td>Membuat hyperlink</td>
+                    <td>
+                        <a href="https://www.google.com">Ini Link ke Google</a>
+                        <p><code>&lt;a href="https://www.google.com"&gt;Ini Link ke Google&lt;/a&gt;</code></p>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Daftar</td>
+                    <td><code>&lt;ul&gt; &lt;ol&gt; &lt;li&gt;</code></td>
+                    <td>Untuk membuat daftar poin</td>
+                    <td>
+                        <p>Daftar Tidak Berurutan (ul):</p>
+                        <ul>
+                            <li>Poin 1</li>
+                            <li>Poin 2</li>
+                            <li>Poin 3</li>
+                        </ul>
+
+                        <p>Daftar Berurutan (ol):</p>
+                        <ol>
+                            <li>Poin 1</li>
+                            <li>Poin 2</li>
+                            <li>Poin 3</li>
+                        </ol>
+
+                        <p><code>&lt;ul&gt; &lt;ol&gt; &lt;li&gt;</code></p>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Tabel</td>
+                    <td><code>&lt;table&gt; &lt;tr&gt; &lt;td&gt; &lt;th&gt;</code></td>
+                    <td>Menampilkan data dalam bentuk tabel</td>
+                    <td>
+                        <table border="1">
+                            <tr>
+                                <th>Nama</th>
+                                <th>Umur</th>
+                            </tr>
+                            <tr>
+                                <td>Alice</td>
+                                <td>30</td>
+                            </tr>
+                            <tr>
+                                <td>Bob</td>
+                                <td>25</td>
+                            </tr>
+                        </table>
+
+                        <p><code>&lt;table&gt; &lt;tr&gt; &lt;td&gt; &lt;th&gt;</code></p>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Formulir</td>
+                    <td><code>&lt;form&gt; &lt;input&gt; &lt;button&gt; &lt;textarea&gt; &lt;select&gt;</code></td>
+                    <td>Untuk input data dari pengguna</td>
+                    <td>
+                        <form>
+                            Nama: <input type="text" name="nama"><br><br>
+                            Pesan: <br>
+                            <textarea name="pesan" rows="4" cols="30"></textarea><br><br>
+                            Pilih: 
+                            <select name="pilihan">
+                                <option value="1">Pilihan 1</option>
+                                <option value="2">Pilihan 2</option>
+                            </select><br><br>
+                            <button type="submit">Kirim</button>
+                        </form>
+
+                        <p><code>&lt;form&gt; &lt;input&gt; &lt;button&gt; &lt;textarea&gt; &lt;select&gt;</code></p>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Div & Span</td>
+                    <td><code>&lt;div&gt; &lt;span&gt;</code></td>
+                    <td>Div = blok, Span = inline</td>
+                    <td>
+                        <div style="border: 1px solid black; padding: 10px;">
+                            Ini adalah elemen &lt;div&gt;
+                        </div>
+                        <p>
+                            Ini adalah teks dengan <span style="color: red;">elemen &lt;span&gt;</span> di dalamnya.
+                        </p>
+
+                        <p><code>&lt;div&gt; &lt;span&gt;</code></p>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section>
+        <h2>2. Atribut HTML</h2>
+        <table>
+            <thead>
+                <tr>
+                    <td>Atribut</td>
+                    <td>Contoh</td>
+                    <td>Keterangan</td>
+                    <td>Contoh</td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>id</td>
+                    <td><code>id="paragraf1"</code></td>
+                    <td>Identitas unik untuk elemen</td>
+                    <td>
+                        <p id="paragraf1">Ini adalah paragraf dengan id "paragraf1".</p>
+                        <p><code>&lt;p id="paragraf1"&gt;Ini adalah paragraf dengan id "paragraf1".&lt;/p&gt;</code></p>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>class</td>
+                    <td><code>class="highlight"</code></td>
+                    <td>Pengelompokan elemen untuk CSS/JS</td>
+                    <td>
+                        <p class="highlight" style="background-color: yellow;">Ini adalah paragraf dengan class "highlight".</p>
+                        <p><code>&lt;p class="highlight"&gt;Ini adalah paragraf dengan class "highlight".&lt;/p&gt;</code></p>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>src</td>
+                    <td><code>src="gambar.jpg"</code></td>
+                    <td>Sumber file gambar</td>
+                    <td>
+                        <img src="contoh-gambar.jpeg" alt="contoh-gambar">
+                        <p><code>&lt;img src="contoh-gambar.jpeg" alt="contoh-gambar"&gt;</code></p>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>href</td>
+                    <td><code>href="https://google.com"</code></td>
+                    <td>Alamat link</td>
+                    <td>
+                        <a href="https://www.google.com">Ini Link ke Google</a>
+                        <p><code>&lt;a href="https://www.google.com"&gt;Ini Link ke Google&lt;/a&gt;</code></p>
+                    </td>
+                </tr>
+    </section>
+
+    <section>
+        <h2>📌 3. Struktur Dasar HTML</h2>
+        <pre>
+&lt;!DOCTYPE html&gt;   ← Memberitahu browser ini HTML5
+&lt;html&gt;            ← Elemen root
+  &lt;head&gt;          ← Metadata (judul, link CSS, script)
+    &lt;title&gt;Judul Halaman&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;          ← Isi konten utama
+    &lt;h1&gt;Halo Dunia&lt;/h1&gt;
+    &lt;p&gt;Selamat datang di website!&lt;/p&gt;
+  &lt;/body&gt;
+&lt;/html&gt;
+        </pre>
+
+        <h3>Contoh hasil:</h3>
+        <h1>Halo Dunia</h1>
+        <p>Selamat datang di website!</p>
+    </section>
+
+        <section>
+        <h2>⚡ Ringkasan</h2>
+        <ul>
+            <li><b>Tag</b> = Penanda elemen HTML</li>
+            <li><b>Atribut</b> = Pengatur tambahan pada elemen</li>
+            <li><b>Struktur dasar</b> = Rangka wajib supaya dokumen bisa dibaca browser</li>
+        </ul>
+    </section>
+</main>
+
+<footer>
+    <p>&copy; 2025 Belajar HTML & CSS</p>
+</footer>
+</body>
+</html>

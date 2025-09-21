@@ -17,6 +17,7 @@
         <button onclick="location.href='DASAR_DATABASE-MYSQL.html'" class="btn-navigate">DASAR DATABASE MySQL</button>
         <button onclick="location.href='DASAR_HTML.html'" class="btn-navigate">DASAR HTML</button>
         <button onclick="location.href='DASAR_INTEGRASI-PHP.html'" class="btn-navigate">DASAR INTEGRASI PHP</button>
+        <button onclick="location.href='../Index.html'" class="btn-navigate">Kembali</button>
     </div>
 </header>
 
@@ -106,6 +107,32 @@ console.log(nama, umur, isStudent);
             }
         </script>
     </section>
+
+        <!-- ================== BAGIAN 6: ADD EVENT LISTENER ================== -->
+    <section>
+        <h2>📌 6. addEventListener()</h2>
+        <p><code>addEventListener()</code> digunakan untuk menambahkan event ke elemen tanpa menimpa event lain.  
+        Bedanya dengan <code>onclick</code>, kamu bisa pasang lebih dari satu event handler sekaligus.</p>
+
+        <button id="btnEvent">Klik Saya Dua Kali</button>
+        <p id="hasilEventListener"></p>
+
+        <script>
+            let btnEvent = document.getElementById("btnEvent");
+
+            // Event pertama
+            btnEvent.addEventListener("click", function() {
+                document.getElementById("hasilEventListener").innerText = "Event pertama: Tombol diklik!";
+            });
+
+            // Event kedua
+            btnEvent.addEventListener("click", function() {
+                console.log("Event kedua jalan di console!");
+                alert("Event kedua ikut jalan juga 🚀");
+            });
+        </script>
+    </section>
+
 
     <!-- ================== RINGKASAN ================== -->
     <section>
