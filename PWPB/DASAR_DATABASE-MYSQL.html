@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar MySQL Dasar</title>
+    <link rel="stylesheet" href="styleCSS.css">
+</head>
+<body>
+
+<header>
+    <h1>Belajar Database MySQL Dasar</h1>
+    <p class="deskripsi">Halaman ini menjelaskan query dasar MySQL beserta contoh kode dan penjelasan agar mudah dipahami</p>
+
+    <div class="btn-container">
+        <button onclick="location.href='DASAR_CSS.html'" class="btn-navigate">DASAR CSS</button>
+        <button onclick="location.href='DASAR_JAVASCRIPT.html'" class="btn-navigate">DASAR JAVASCRIPT</button>
+        <button onclick="location.href='DASAR_HTML.html'" class="btn-navigate">DASAR HTML</button>
+        <button onclick="location.href='DASAR_INTEGRASI-PHP.html'" class="btn-navigate">DASAR INTEGRASI PHP</button>
+    </div>
+</header>
+
+<main>
+
+    <!-- ================== BAGIAN 1: PENGERTIAN MYSQL ================== -->
+    <section>
+        <h2>📌 1. Pengertian MySQL</h2>
+        <p>MySQL adalah sistem manajemen basis data (Database Management System / DBMS) yang menggunakan bahasa SQL (Structured Query Language) untuk mengelola data.</p>
+        <p>Query dasar yang sering digunakan:</p>
+        <table>
+            <thead>
+                <tr>
+                    <th>Query</th>
+                    <th>Fungsi</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>CREATE DATABASE</td>
+                    <td>Membuat database baru</td>
+                </tr>
+                <tr>
+                    <td>CREATE TABLE</td>
+                    <td>Membuat tabel baru di dalam database</td>
+                </tr>
+                <tr>
+                    <td>INSERT</td>
+                    <td>Menambahkan data baru ke tabel</td>
+                </tr>
+                <tr>
+                    <td>SELECT</td>
+                    <td>Menampilkan data dari tabel</td>
+                </tr>
+                <tr>
+                    <td>UPDATE</td>
+                    <td>Mengubah data yang sudah ada</td>
+                </tr>
+                <tr>
+                    <td>DELETE</td>
+                    <td>Menghapus data tertentu dari tabel</td>
+                </tr>
+                <tr>
+                    <td>DROP</td>
+                    <td>Menghapus tabel atau database</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- ================== BAGIAN 2: CONTOH QUERY MYSQL ================== -->
+    <section>
+        <h2>📌 2. Contoh Query MySQL</h2>
+        <pre>
+-- Membuat Database
+CREATE DATABASE sekolah;
+
+-- Membuat Tabel
+CREATE TABLE siswa (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  nama VARCHAR(50),
+  umur INT,
+  jurusan VARCHAR(50)
+);
+
+-- Insert Data
+INSERT INTO siswa (nama, umur, jurusan) 
+VALUES ('Andi', 16, 'RPL');
+
+-- Select Data
+SELECT * FROM siswa;
+
+-- Update Data
+UPDATE siswa SET umur = 17 WHERE id = 1;
+
+-- Delete Data
+DELETE FROM siswa WHERE id = 1;
+
+-- Drop Table
+DROP TABLE siswa;
+        </pre>
+
+        <h3>Contoh Hasil (Simulasi Tabel Siswa)</h3>
+        <div class="output-preview">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nama</th>
+                        <th>Umur</th>
+                        <th>Jurusan</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>Andi</td>
+                        <td>16</td>
+                        <td>RPL</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- ================== RINGKASAN ================== -->
+    <section>
+        <h2>⚡ Ringkasan Query MySQL Dasar</h2>
+        <ul>
+            <li><b>CREATE DATABASE</b> = Membuat database baru</li>
+            <li><b>CREATE TABLE</b> = Membuat tabel baru</li>
+            <li><b>INSERT</b> = Menambahkan data</li>
+            <li><b>SELECT</b> = Menampilkan data</li>
+            <li><b>UPDATE</b> = Mengubah data</li>
+            <li><b>DELETE</b> = Menghapus data</li>
+            <li><b>DROP</b> = Menghapus tabel atau database</li>
+        </ul>
+    </section>
+
+</main>
+
+<footer>
+    <p>&copy; 2025 Belajar MySQL Dasar</p>
+</footer>
+
+</body>
+</html>

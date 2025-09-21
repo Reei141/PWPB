@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar HTML Dasar</title>
+    <link rel="stylesheet" href="styleCSS.css">
+</head>
+<body>
+
+<header>
+    <h1>Belajar HTML Dasar</h1>
+    <p class="deskripsi">Halaman ini menjelaskan tag HTML, atribut, dan struktur dasar dalam bentuk tabel dan contoh kode agar lebih mudah dipahami</p>
+
+    <div class="btn-container">
+        <button onclick="location.href='DASAR_CSS.html'" class="btn-navigate">DASAR CSS</button>
+        <button onclick="location.href='DASAR_DATABASE-MYSQL.html'" class="btn-navigate">DASAR DATABASE MySQL</button>
+        <button onclick="location.href='DASAR_JAVASCRIPT.html'" class="btn-navigate">DASAR JAVASCRIPT</button>
+        <button onclick="location.href='DASAR_INTEGRASI-PHP.html'" class="btn-navigate">DASAR INTEGRASI PHP</button>
+    </div>
+</header>
+
+<main>
+
+    <!-- ================== BAGIAN 1: TAG HTML ================== -->
+    <section>
+        <h2>📌 1. Tag HTML</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Jenis Tag</th>
+                    <th>Contoh</th>
+                    <th>Keterangan</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Heading</td>
+                    <td><code>&lt;h1&gt; sampai &lt;h6&gt;</code></td>
+                    <td>Untuk judul, h1 terbesar sampai h6 terkecil</td>
+                </tr>
+                <tr>
+                    <td>Paragraf</td>
+                    <td><code>&lt;p&gt;</code></td>
+                    <td>Membuat paragraf teks</td>
+                </tr>
+                <tr>
+                    <td>Teks Tebal/Miring</td>
+                    <td><code>&lt;b&gt;, &lt;i&gt;, &lt;u&gt;</code></td>
+                    <td>Membuat teks tebal, miring, atau digarisbawahi</td>
+                </tr>
+                <tr>
+                    <td>Gambar</td>
+                    <td><code>&lt;img&gt;</code></td>
+                    <td>Menampilkan gambar</td>
+                </tr>
+                <tr>
+                    <td>Link</td>
+                    <td><code>&lt;a&gt;</code></td>
+                    <td>Membuat hyperlink</td>
+                </tr>
+                <tr>
+                    <td>Daftar</td>
+                    <td><code>&lt;ul&gt;, &lt;ol&gt;, &lt;li&gt;</code></td>
+                    <td>Untuk membuat daftar poin</td>
+                </tr>
+                <tr>
+                    <td>Tabel</td>
+                    <td><code>&lt;table&gt;, &lt;tr&gt;, &lt;td&gt;, &lt;th&gt;</code></td>
+                    <td>Menampilkan data dalam bentuk tabel</td>
+                </tr>
+                <tr>
+                    <td>Formulir</td>
+                    <td><code>&lt;form&gt;, &lt;input&gt;, &lt;button&gt;, &lt;textarea&gt;, &lt;select&gt;</code></td>
+                    <td>Untuk input data dari pengguna</td>
+                </tr>
+                <tr>
+                    <td>Div & Span</td>
+                    <td><code>&lt;div&gt;, &lt;span&gt;</code></td>
+                    <td>Div = blok, Span = inline</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- ================== BAGIAN 2: ATRIBUT HTML ================== -->
+    <section>
+        <h2>📌 2. Atribut HTML</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Atribut</th>
+                    <th>Contoh</th>
+                    <th>Keterangan</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>id</td>
+                    <td><code>id="paragraf1"</code></td>
+                    <td>Identitas unik untuk elemen</td>
+                </tr>
+                <tr>
+                    <td>class</td>
+                    <td><code>class="highlight"</code></td>
+                    <td>Pengelompokan elemen untuk CSS/JS</td>
+                </tr>
+                <tr>
+                    <td>src</td>
+                    <td><code>src="gambar.jpg"</code></td>
+                    <td>Sumber file gambar</td>
+                </tr>
+                <tr>
+                    <td>href</td>
+                    <td><code>href="https://google.com"</code></td>
+                    <td>Alamat link</td>
+                </tr>
+                <tr>
+                    <td>alt</td>
+                    <td><code>alt="Contoh Gambar"</code></td>
+                    <td>Teks alternatif untuk gambar</td>
+                </tr>
+                <tr>
+                    <td>width & height</td>
+                    <td><code>width="150" height="150"</code></td>
+                    <td>Ukuran elemen, biasanya gambar</td>
+                </tr>
+                <tr>
+                    <td>style</td>
+                    <td><code>style="color: red;"</code></td>
+                    <td>Menambahkan CSS langsung</td>
+                </tr>
+                <tr>
+                    <td>title</td>
+                    <td><code>title="Buka Google"</code></td>
+                    <td>Tooltip saat kursor diarahkan</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>Contoh penggunaan atribut:</h3>
+        <pre>
+&lt;img src="https://via.placeholder.com/150" alt="Contoh Gambar"&gt;
+&lt;a href="https://google.com" target="_blank" title="Buka Google"&gt;Klik ke Google&lt;/a&gt;
+&lt;p id="paragraf1" class="highlight"&gt;Ini teks dengan atribut id & class&lt;/p&gt;
+&lt;p style="color: red;"&gt;Teks ini berwarna merah&lt;/p&gt;
+        </pre>
+    </section>
+
+    <!-- ================== BAGIAN 3: STRUKTUR DASAR HTML ================== -->
+    <section>
+        <h2>📌 3. Struktur Dasar HTML</h2>
+        <pre>
+&lt;!DOCTYPE html&gt;   ← Memberitahu browser ini HTML5
+&lt;html&gt;            ← Elemen root
+  &lt;head&gt;          ← Metadata (judul, link CSS, script)
+    &lt;title&gt;Judul Halaman&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;          ← Isi konten utama
+    &lt;h1&gt;Halo Dunia&lt;/h1&gt;
+    &lt;p&gt;Selamat datang di website!&lt;/p&gt;
+  &lt;/body&gt;
+&lt;/html&gt;
+        </pre>
+
+        <h3>Contoh hasil:</h3>
+        <h1>Halo Dunia</h1>
+        <p>Selamat datang di website!</p>
+    </section>
+
+    <!-- ================== RINGKASAN ================== -->
+    <section>
+        <h2>⚡ Ringkasan</h2>
+        <ul>
+            <li><b>Tag</b> = Penanda elemen HTML</li>
+            <li><b>Atribut</b> = Pengatur tambahan pada elemen</li>
+            <li><b>Struktur dasar</b> = Rangka wajib supaya dokumen bisa dibaca browser</li>
+        </ul>
+    </section>
+
+</main>
+
+<footer>
+    <p>&copy; 2025 Belajar HTML & CSS</p>
+</footer>
+
+</body>
+</html>

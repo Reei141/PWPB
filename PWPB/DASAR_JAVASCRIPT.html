@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar JavaScript Dasar</title>
+    <link rel="stylesheet" href="styleCSS.css">
+</head>
+<body>
+
+<header>
+    <h1>Belajar JavaScript Dasar</h1>
+    <p class="deskripsi">Halaman ini menjelaskan JavaScript dasar, penulisan, event, DOM, innerHTML, dan onclick</p>
+    
+    <div class="btn-container">
+        <button onclick="location.href='DASAR_CSS.html'" class="btn-navigate">DASAR CSS</button>
+        <button onclick="location.href='DASAR_DATABASE-MYSQL.html'" class="btn-navigate">DASAR DATABASE MySQL</button>
+        <button onclick="location.href='DASAR_HTML.html'" class="btn-navigate">DASAR HTML</button>
+        <button onclick="location.href='DASAR_INTEGRASI-PHP.html'" class="btn-navigate">DASAR INTEGRASI PHP</button>
+    </div>
+</header>
+
+<main>
+
+    <!-- ================== BAGIAN 1: PENGERTIAN ================== -->
+    <section>
+        <h2>📌 1. Pengertian JavaScript</h2>
+        <p>JavaScript adalah bahasa pemrograman yang berjalan di sisi klien (browser) untuk membuat halaman web interaktif dan dinamis.</p>
+        <p>Contoh penggunaan: membuat animasi, memanipulasi HTML, merespons klik tombol, dan efek interaktif lainnya.</p>
+    </section>
+
+    <!-- ================== BAGIAN 2: PENULISAN JS ================== -->
+    <section>
+        <h2>📌 2. Cara Penulisan JavaScript</h2>
+        <p>Ada 3 cara menulis JavaScript:</p>
+        <ol>
+            <li><b>External</b>: di file terpisah (misal <code>script.js</code>)</li>
+            <pre>&lt;script src="script.js"&gt;&lt;/script&gt;</pre>
+
+            <li><b>Internal</b>: di dalam tag &lt;script&gt; langsung di HTML</li>
+            <pre>
+&lt;script&gt;
+alert("Hallo");
+&lt;/script&gt;
+            </pre>
+
+            <li><b>Inline</b>: langsung di atribut HTML</li>
+            <pre>
+&lt;button onclick="alert('Sudah diklik!')"&gt;KLIK TOMBOL&lt;/button&gt;
+            </pre>
+        </ol>
+    </section>
+
+    <!-- ================== BAGIAN 3: VARIABLE ================== -->
+    <section>
+        <h2>📌 3. Variable</h2>
+        <p>Variable digunakan untuk menyimpan data seperti teks, angka, atau boolean:</p>
+        <pre>
+&lt;script&gt;
+let nama = "Andi";
+let umur = 16;
+let isStudent = true;
+console.log(nama, umur, isStudent);
+&lt;/script&gt;
+        </pre>
+    </section>
+
+    <!-- ================== BAGIAN 4: EVENT & ONCLICK ================== -->
+    <section>
+        <h2>📌 4. Event & Onclick</h2>
+        <p>Event adalah aksi pengguna yang bisa ditangkap oleh JS, seperti klik tombol. <code>onclick</code> adalah event handler untuk klik.</p>
+        <button id="btnClick">Klik Saya!</button>
+        <p id="hasilEvent"></p>
+
+        <script>
+            document.getElementById("btnClick").addEventListener("click", function() {
+                document.getElementById("hasilEvent").innerText = "Tombol berhasil diklik!";
+            });
+        </script>
+    </section>
+
+    <!-- ================== BAGIAN 5: MANIPULASI DOM & INNERHTML ================== -->
+    <section>
+        <h2>📌 5. Manipulasi DOM & innerHTML</h2>
+        <p>innerHTML adalah properti untuk mengambil atau mengubah isi HTML dari elemen.</p>
+        <p id="textDom">Teks ini akan berubah</p>
+        <button onclick="ubahWarna()">Ubah Teks & Warna</button>
+
+        <script>
+            function ubahWarna() {
+                let elem = document.getElementById("textDom");
+                elem.style.color = "blue";
+                elem.innerHTML = "Teks berubah menjadi biru menggunakan innerHTML!";
+            }
+        </script>
+
+        <p>Contoh lain pengambilan isi:</p>
+        <p id="teks">Selamat Pagi</p>
+        <button onclick="ambilTeks()">Ambil Teks</button>
+        <p id="hasilAmbil"></p>
+
+        <script>
+            function ambilTeks() {
+                let isi = document.getElementById("teks").innerHTML;
+                document.getElementById("hasilAmbil").innerText = "Isi elemen: " + isi;
+            }
+        </script>
+    </section>
+
+    <!-- ================== RINGKASAN ================== -->
+    <section>
+        <h2>⚡ Ringkasan JavaScript Dasar</h2>
+        <ul>
+            <li><b>Variable</b> = Menyimpan data (let, const, var)</li>
+            <li><b>Event</b> = Aksi pengguna, misal klik tombol</li>
+            <li><b>onclick</b> = Event handler untuk klik elemen</li>
+            <li><b>DOM</b> = Document Object Model, struktur HTML untuk dimanipulasi</li>
+            <li><b>innerHTML</b> = Mengambil atau mengubah isi elemen HTML</li>
+            <li><b>Penulisan JS</b> = External, Internal, atau Inline</li>
+        </ul>
+    </section>
+
+</main>
+
+<footer>
+    <p>&copy; 2025 Belajar JavaScript</p>
+</footer>
+
+</body>
+</html>

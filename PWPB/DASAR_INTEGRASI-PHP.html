@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Integrasi PHP & MySQL</title>
+    <link rel="stylesheet" href="styleCSS.css">
+</head>
+<body>
+
+<header>
+    <h1>Belajar Integrasi PHP & MySQL</h1>
+    <p class="deskripsi">Halaman ini menjelaskan cara membuat koneksi PHP ke MySQL, mengambil data, dan menampilkan hasilnya</p>
+
+    <div class="btn-container">
+        <button onclick="location.href='DASAR_CSS.html'" class="btn-navigate">DASAR CSS</button>
+        <button onclick="location.href='DASAR_DATABASE-MYSQL.html'" class="btn-navigate">DASAR DATABASE MySQL</button>
+        <button onclick="location.href='DASAR_HTML.html'" class="btn-navigate">DASAR HTML</button>
+        <button onclick="location.href='DASAR_JAVASCRIPT.html'" class="btn-navigate">DASAR JAVASCRIPT</button>
+    </div>
+</header>
+
+<main>
+
+    <!-- ================== BAGIAN 1: PENGERTIAN ================== -->
+    <section>
+        <h2>📌 1. Pengertian</h2>
+        <p>PHP adalah bahasa pemrograman server-side yang digunakan untuk membuat website dinamis.</p>
+        <p>Dengan PHP kita bisa menghubungkan website ke database MySQL, sehingga data bisa disimpan, diubah, dihapus, dan ditampilkan secara dinamis.</p>
+    </section>
+
+    <!-- ================== BAGIAN 2: CONTOH KONEKSI ================== -->
+    <section>
+        <h2>📌 2. Contoh Koneksi PHP ke MySQL</h2>
+        <p>Contoh membuat koneksi ke database MySQL:</p>
+        <pre>
+&lt;?php
+$servername = "localhost";
+$username = "root";
+$password = "";
+$dbname = "sekolah";
+
+// Membuat koneksi
+$conn = mysqli_connect($servername, $username, $password, $dbname);
+
+// Cek koneksi
+if (!$conn) {
+    die("Koneksi gagal: " . mysqli_connect_error());
+}
+echo "Koneksi berhasil!";
+?&gt;
+        </pre>
+        <?php
+        // Contoh koneksi sederhana (harus ada database "sekolah" di MySQL lokal)
+        $servername = "localhost";
+        $username = "root";
+        $password = "";
+        $dbname = "sekolah";
+
+        $conn = @mysqli_connect($servername, $username, $password, $dbname);
+
+        if (!$conn) {
+            echo '<p style="color:red;">Koneksi gagal! Pastikan database "sekolah" ada di server Anda.</p>';
+        } else {
+            echo '<p style="color:green;">Koneksi berhasil!</p>';
+        }
+        ?>
+    </section>
+
+    <!-- ================== BAGIAN 3: AMBIL DATA ================== -->
+    <section>
+        <h2>📌 3. Contoh Ambil Data dari Tabel</h2>
+        <p>Contoh kode PHP untuk mengambil data dari tabel <b>siswa</b>:</p>
+        <pre>
+&lt;?php
+$result = mysqli_query($conn, "SELECT * FROM siswa");
+while($row = mysqli_fetch_assoc($result)) {
+    echo $row['nama'] . " - " . $row['jurusan'] . "&lt;br&gt;";
+}
+?&gt;
+        </pre>
+
+        <h3>Contoh Hasil Data Siswa (Simulasi)</h3>
+        <div class="output-preview">
+            <?php
+            if ($conn) {
+                $result = @mysqli_query($conn, "SELECT * FROM siswa");
+                if ($result && mysqli_num_rows($result) > 0) {
+                    echo '<table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Nama</th>
+                                    <th>Umur</th>
+                                    <th>Jurusan</th>
+                                </tr>
+                            </thead>
+                            <tbody>';
+                    while($row = mysqli_fetch_assoc($result)) {
+                        echo '<tr>
+                                <td>'.$row['id'].'</td>
+                                <td>'.$row['nama'].'</td>
+                                <td>'.$row['umur'].'</td>
+                                <td>'.$row['jurusan'].'</td>
+                              </tr>';
+                    }
+                    echo '</tbody></table>';
+                } else {
+                    echo '<p>Tabel "siswa" kosong atau tidak ada. Tambahkan data terlebih dahulu.</p>';
+                }
+            }
+            ?>
+        </div>
+    </section>
+
+    <!-- ================== RINGKASAN ================== -->
+    <section>
+        <h2>⚡ Ringkasan PHP & MySQL</h2>
+        <ul>
+            <li><b>mysqli_connect()</b> → Membuat koneksi ke database MySQL</li>
+            <li><b>mysqli_query()</b> → Menjalankan query SQL</li>
+            <li><b>mysqli_fetch_assoc()</b> → Mengambil hasil query dalam bentuk array asosiatif</li>
+            <li><b>Die()</b> → Menghentikan script jika koneksi gagal</li>
+        </ul>
+    </section>
+
+</main>
+
+<footer>
+    <p>&copy; 2025 Belajar PHP & MySQL</p>
+</footer>
+
+</body>
+</html>

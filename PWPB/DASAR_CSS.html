@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar CSS Dasar</title>
+    <link rel="stylesheet" href="styleCSS.css">
+</head>
+<body>
+
+<header>
+    <h1>Belajar CSS Dasar</h1>
+    <p class="deskripsi">Halaman ini menjelaskan CSS dasar, jenis-jenis penerapan, properti umum, dan contoh kode dalam bentuk tabel agar mudah dipahami</p>
+
+    <div class="btn-container">
+        <button onclick="location.href='DASAR_JAVASCRIPT.html'" class="btn-navigate">DASAR JAVASCRIPT</button>
+        <button onclick="location.href='DASAR_DATABASE-MYSQL.html'" class="btn-navigate">DASAR DATABASE MySQL</button>
+        <button onclick="location.href='DASAR_HTML.html'" class="btn-navigate">DASAR HTML</button>
+        <button onclick="location.href='DASAR_INTEGRASI-PHP.html'" class="btn-navigate">DASAR INTEGRASI PHP</button>
+    </div>
+</header>
+
+<main>
+
+    <!-- ================== BAGIAN 1: PENGERTIAN CSS ================== -->
+    <section>
+        <h2>📌 1. Pengertian CSS</h2>
+        <p>CSS (Cascading Style Sheets) digunakan untuk mengatur tampilan halaman web, seperti warna, font, layout, dan efek visual. CSS membuat HTML lebih menarik dan mudah dibaca.</p>
+        <p>Jenis penerapan CSS:</p>
+        <table>
+            <thead>
+                <tr>
+                    <th>Jenis CSS</th>
+                    <th>Contoh Penulisan</th>
+                    <th>Keterangan</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Inline CSS</td>
+                    <td><code>&lt;p style="color: red;"&gt;Teks&lt;/p&gt;</code></td>
+                    <td>CSS ditulis langsung di tag HTML</td>
+                </tr>
+                <tr>
+                    <td>Internal CSS</td>
+                    <td>
+<pre>
+&lt;style&gt;
+h1 { color: blue; }
+p { color: green; }
+&lt;/style&gt;
+</pre>
+                    </td>
+                    <td>CSS ditulis di dalam &lt;style&gt; di bagian &lt;head&gt;</td>
+                </tr>
+                <tr>
+                    <td>External CSS</td>
+                    <td><code>&lt;link rel="stylesheet" href="styles.css"&gt;</code></td>
+                    <td>CSS ditulis di file .css terpisah dan dihubungkan dengan HTML</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- ================== BAGIAN 2: PROPERTI CSS UMUM ================== -->
+    <section>
+        <h2>📌 2. Properti CSS Umum</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Properti</th>
+                    <th>Contoh</th>
+                    <th>Keterangan</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>color</td>
+                    <td><code>color: red;</code></td>
+                    <td>Mengatur warna teks</td>
+                </tr>
+                <tr>
+                    <td>background-color</td>
+                    <td><code>background-color: #f2f2f2;</code></td>
+                    <td>Mengatur warna latar belakang</td>
+                </tr>
+                <tr>
+                    <td>font-family</td>
+                    <td><code>font-family: Arial, sans-serif;</code></td>
+                    <td>Mengatur jenis huruf</td>
+                </tr>
+                <tr>
+                    <td>text-align</td>
+                    <td><code>text-align: center;</code></td>
+                    <td>Mengatur posisi teks (kiri, tengah, kanan)</td>
+                </tr>
+                <tr>
+                    <td>padding & margin</td>
+                    <td><code>padding: 10px; margin: 20px;</code></td>
+                    <td>Mengatur jarak dalam elemen dan jarak luar elemen</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- ================== BAGIAN 3: CONTOH KODE CSS ================== -->
+    <section>
+        <h2>📌 3. Contoh Kode CSS (Internal)</h2>
+        <pre>
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;style&gt;
+    body {
+      background-color: #f2f2f2;
+      font-family: Arial, sans-serif;
+    }
+    h1 {
+      color: blue;
+      text-align: center;
+    }
+    p {
+      color: green;
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Judul Website&lt;/h1&gt;
+  &lt;p&gt;Paragraf dengan warna hijau.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+        </pre>
+
+        <h3>Contoh Hasil:</h3>
+        <div class="output-preview">
+            <h1>Judul Website</h1>
+            <p>Paragraf dengan warna hijau.</p>
+        </div>
+    </section>
+
+    <!-- ================== RINGKASAN ================== -->
+    <section>
+        <h2>⚡ Ringkasan CSS Dasar</h2>
+        <ul>
+            <li><b>CSS</b> = Digunakan untuk mengatur tampilan halaman web</li>
+            <li><b>Inline CSS</b> = langsung di tag HTML</li>
+            <li><b>Internal CSS</b> = di dalam &lt;style&gt; di head</li>
+            <li><b>External CSS</b> = di file .css terpisah</li>
+            <li><b>Properti umum</b> = color, background-color, font-family, text-align, padding, margin</li>
+        </ul>
+    </section>
+
+</main>
+
+<footer>
+    <p>&copy; 2025 Belajar CSS Dasar</p>
+</footer>
+
+</body>
+</html>
