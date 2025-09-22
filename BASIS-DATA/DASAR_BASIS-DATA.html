@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kisi-Kisi Basis Data & SQL Join</title>
+    <link rel="stylesheet" href="../PWPB/styleCSS.css">
+</head>
+<body>
+
+<header>
+    <h1>Kisi-Kisi Basis Data & SQL Join</h1>
+    <p class="deskripsi">Halaman ini berisi soal, jawaban, dan ringkasan mengenai Inner Join, Left Join, Right Join, serta contoh query SQL dan latihan</p>
+
+    <div class="btn-container">
+        <button onclick="location.href='../Index.html'" class="btn-navigate">Kembali</button>
+    </div>
+</header>
+
+<main>
+
+    <!-- ================== BAGIAN 1: SOAL ================== -->
+    <section>
+        <h2>📌 Soal</h2>
+        <ol>
+            <li>Tuliskan pengertian dan perbedaan antara Inner Join, Left Join, dan Right Join.</li>
+            <li>Apa yang dimaksud dengan hasil Null pada saat melakukan Left Join dan Right Join.</li>
+            <li>Tuliskan Query SQL untuk menampilkan semua data dari tabel karyawan beserta data gaji walaupun ada karyawan yang belum punya data gaji (Menggunakan Left Join).</li>
+            <li>Tuliskan kelebihan menggunakan Join dibandingkan Subquery (Select di dalam Select).</li>
+            <li>Sebutkan tiga kondisi kapan kita lebih cocok menggunakan Right Join daripada Left Join.</li>
+        </ol>
+
+        <p>Diberikan tabel <b>Customer(id_cust, nama)</b> dan <b>Order(id_order, id_cust, total)</b>:</p>
+        <ul>
+            <li>Buat query untuk menampilkan semua customer beserta jumlah order-nya (gunakan LEFT JOIN).</li>
+            <li>Bagaimana cara memodifikasi query tersebut agar customer yang tidak memiliki order tetap muncul dengan nilai 0 sebagai total?</li>
+        </ul>
+
+        <p>Seorang siswa menggunakan query:</p>
+        <pre>
+SELECT siswa.nama, kelas.nama_kelas
+FROM siswa
+RIGHT JOIN kelas ON siswa.id_siswa = kelas.id_siswa;
+        </pre>
+        <p>Apakah query ini sudah tepat jika tujuannya menampilkan semua kelas meskipun ada siswa yang belum terdaftar? Jelaskan alasannya.</p>
+
+        <p>Latihan:</p>
+        <ol>
+            <li>Buatlah dua tabel sederhana sesuai skenario berikut:<br>
+                <b>Siswa(id_siswa, nama_siswa, id_kelas)</b><br>
+                <b>Kelas(id_kelas, nama_kelas)</b><br>
+                Isi minimal 5 data siswa dan 3 data kelas (beberapa siswa tanpa kelas dan beberapa kelas tanpa siswa).</li>
+            <li>Jawablah pertanyaan berikut dengan query SQL:<br>
+                a. Tampilkan semua siswa beserta kelasnya (INNER JOIN)<br>
+                b. Tampilkan semua siswa meskipun belum punya kelas (LEFT JOIN)<br>
+                c. Tampilkan semua kelas meskipun tidak ada siswa di dalamnya (RIGHT JOIN)
+            </li>
+        </ol>
+    </section>
+
+    <!-- ================== BAGIAN 2: JAWABAN ================== -->
+    <section>
+        <h2>📌 Jawaban</h2>
+
+        <h3>1. Pengertian dan Perbedaan Join</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Jenis Join</th>
+                    <th>Pengertian</th>
+                    <th>Hasil</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>INNER JOIN</td>
+                    <td>Mengambil data yang cocok di kedua tabel</td>
+                    <td>Hanya menampilkan baris yang ada di kedua tabel</td>
+                </tr>
+                <tr>
+                    <td>LEFT JOIN</td>
+                    <td>Mengambil semua data dari tabel kiri dan data yang cocok dari tabel kanan</td>
+                    <td>Jika tabel kanan tidak cocok → NULL</td>
+                </tr>
+                <tr>
+                    <td>RIGHT JOIN</td>
+                    <td>Mengambil semua data dari tabel kanan dan data yang cocok dari tabel kiri</td>
+                    <td>Jika tabel kiri tidak cocok → NULL</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>2. Hasil NULL</h3>
+        <ul>
+            <li>Left Join: kolom tabel kanan akan bernilai <b>NULL</b> jika tidak ada data yang cocok.</li>
+            <li>Right Join: kolom tabel kiri akan bernilai <b>NULL</b> jika tidak ada data yang cocok.</li>
+        </ul>
+
+        <h3>3. Query SQL Karyawan + Gaji (LEFT JOIN)</h3>
+        <pre>
+SELECT karyawan.nama, gaji.amount
+FROM karyawan
+LEFT JOIN gaji ON karyawan.id_karyawan = gaji.id_karyawan;
+        </pre>
+        <!-- Kolom Latihan -->
+<h4>✍️ Coba tulis SQL-mu di sini:</h4>
+<textarea id="editor" rows="8" cols="80" placeholder="Tulis query SQL kamu di sini..."></textarea>
+<br>
+<button onclick="copyCode()">Salin</button>
+<button onclick="clearCode()">Bersihkan</button>
+
+<script>
+function copyCode() {
+    const editor = document.getElementById("editor");
+    editor.select();
+    document.execCommand("copy");
+    alert("Kode berhasil disalin!");
+}
+
+function clearCode() {
+    document.getElementById("editor").value = "";
+}
+</script>
+
+        <h3>4. Kelebihan Join dibanding Subquery</h3>
+        <ul>
+            <li>Lebih efisien karena tidak melakukan nested query</li>
+            <li>Mudah dibaca dan dipelihara</li>
+            <li>Bisa menggabungkan beberapa tabel sekaligus</li>
+        </ul>
+
+        <h3>5. Kondisi cocok menggunakan Right Join</h3>
+        <ul>
+            <li>Jika tabel utama adalah tabel kanan dan ingin semua datanya muncul</li>
+            <li>Desain query lebih logis jika tabel referensi berada di kanan</li>
+            <li>Ingin menampilkan semua data referensi walaupun tabel kiri kosong</li>
+        </ul>
+
+        <h3>6. Customer & Order (LEFT JOIN)</h3>
+        <pre>
+-- Semua customer + jumlah order
+SELECT c.id_cust, c.nama, COUNT(o.id_order) AS jumlah_order
+FROM Customer c
+LEFT JOIN Order o ON c.id_cust = o.id_cust
+GROUP BY c.id_cust, c.nama;
+
+-- Customer tanpa order = total 0
+SELECT c.id_cust, c.nama, COALESCE(SUM(o.total),0) AS total_order
+FROM Customer c
+LEFT JOIN Order o ON c.id_cust = o.id_cust
+GROUP BY c.id_cust, c.nama;
+        </pre>
+        <!-- Kolom Latihan -->
+<h4>✍️ Coba tulis SQL-mu di sini:</h4>
+<textarea id="editor" rows="8" cols="80" placeholder="Tulis query SQL kamu di sini..."></textarea>
+<br>
+<button onclick="copyCode()">Salin</button>
+<button onclick="clearCode()">Bersihkan</button>
+
+<script>
+function copyCode() {
+    const editor = document.getElementById("editor");
+    editor.select();
+    document.execCommand("copy");
+    alert("Kode berhasil disalin!");
+}
+
+function clearCode() {
+    document.getElementById("editor").value = "";
+}
+</script>
+
+        <h3>7. Analisis query siswa & kelas</h3>
+        <p>Query sebelumnya salah karena join berdasarkan <code>siswa.id_siswa = kelas.id_siswa</code> sedangkan kunci yang benar adalah <code>s.id_kelas = k.id_kelas</code>. Query yang benar:</p>
+        <pre>
+SELECT s.nama_siswa, k.nama_kelas
+FROM siswa s
+RIGHT JOIN kelas k ON s.id_kelas = k.id_kelas;
+        </pre>
+        <!-- Kolom Latihan -->
+<h4>✍️ Coba tulis SQL-mu di sini:</h4>
+<textarea id="editor" rows="8" cols="80" placeholder="Tulis query SQL kamu di sini..."></textarea>
+<br>
+<button onclick="copyCode()">Salin</button>
+<button onclick="clearCode()">Bersihkan</button>
+
+<script>
+function copyCode() {
+    const editor = document.getElementById("editor");
+    editor.select();
+    document.execCommand("copy");
+    alert("Kode berhasil disalin!");
+}
+
+function clearCode() {
+    document.getElementById("editor").value = "";
+}
+</script>
+
+        <h3>8. Latihan Praktik – Tabel & Data</h3>
+        <pre>
+-- Tabel Kelas
+CREATE TABLE Kelas (
+    id_kelas INT PRIMARY KEY,
+    nama_kelas VARCHAR(50)
+);
+
+-- Tabel Siswa
+CREATE TABLE Siswa (
+    id_siswa INT PRIMARY KEY,
+    nama_siswa VARCHAR(50),
+    id_kelas INT,
+    FOREIGN KEY (id_kelas) REFERENCES Kelas(id_kelas)
+);
+
+-- Isi Data
+INSERT INTO Kelas VALUES 
+(1, 'Matematika'), 
+(2, 'Fisika'), 
+(3, 'Kimia');
+
+INSERT INTO Siswa VALUES 
+(1, 'Ani', 1), 
+(2, 'Budi', 2),
+(3, 'Citra', NULL),
+(4, 'Dedi', 1),
+(5, 'Eka', NULL);
+        </pre>
+
+        <!-- Kolom Latihan -->
+<h4>✍️ Coba tulis SQL-mu di sini:</h4>
+<textarea id="editor" rows="8" cols="80" placeholder="Tulis query SQL kamu di sini..."></textarea>
+<br>
+<button onclick="copyCode()">Salin</button>
+<button onclick="clearCode()">Bersihkan</button>
+
+<script>
+function copyCode() {
+    const editor = document.getElementById("editor");
+    editor.select();
+    document.execCommand("copy");
+    alert("Kode berhasil disalin!");
+}
+
+function clearCode() {
+    document.getElementById("editor").value = "";
+}
+</script>
+
+        <h3>9. Query JOIN Latihan</h3>
+        <pre>
+-- a. INNER JOIN
+SELECT s.nama_siswa, k.nama_kelas
+FROM Siswa s
+INNER JOIN Kelas k ON s.id_kelas = k.id_kelas;
+
+-- b. LEFT JOIN
+SELECT s.nama_siswa, k.nama_kelas
+FROM Siswa s
+LEFT JOIN Kelas k ON s.id_kelas = k.id_kelas;
+
+-- c. RIGHT JOIN
+SELECT s.nama_siswa, k.nama_kelas
+FROM Siswa s
+RIGHT JOIN Kelas k ON s.id_kelas = k.id_kelas;
+        </pre>
+
+        <!-- Kolom Latihan -->
+<h4>✍️ Coba tulis SQL-mu di sini:</h4>
+<textarea id="editor" rows="8" cols="80" placeholder="Tulis query SQL kamu di sini..."></textarea>
+<br>
+<button onclick="copyCode()">Salin</button>
+<button onclick="clearCode()">Bersihkan</button>
+
+<script>
+function copyCode() {
+    const editor = document.getElementById("editor");
+    editor.select();
+    document.execCommand("copy");
+    alert("Kode berhasil disalin!");
+}
+
+function clearCode() {
+    document.getElementById("editor").value = "";
+}
+</script>
+    </section>
+
+    <!-- ================== BAGIAN 3: RINGKASAN ================== -->
+    <section>
+        <h2>⚡ Ringkasan Jawaban</h2>
+        <ul>
+            <li><b>INNER JOIN</b> → menampilkan hanya data yang cocok di kedua tabel</li>
+            <li><b>LEFT JOIN</b> → menampilkan semua data dari tabel kiri, NULL jika tabel kanan kosong</li>
+            <li><b>RIGHT JOIN</b> → menampilkan semua data dari tabel kanan, NULL jika tabel kiri kosong</li>
+            <li><b>COALESCE</b> → mengganti NULL menjadi nilai default (misal 0)</li>
+            <li>Join lebih efisien dibanding Subquery</li>
+            <li>Right Join cocok saat data referensi penting dan harus ditampilkan lengkap</li>
+        </ul>
+    </section>
+
+</main>
+
+<footer>
+    <p>&copy; 2025 Belajar Basis Data & SQL</p>
+</footer>
+
+</body>
+</html>
